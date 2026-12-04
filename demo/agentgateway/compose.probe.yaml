@@ -13,7 +13,7 @@ services:
     build: ./mcp_servers
     command: ["python", "crm.py"]
   agentgateway:
-    image: ghcr.io/agentgateway/agentgateway:v1.7.0
+    image: ghcr.io/agentgateway/agentgateway:v1.8.1
     command: ["-f", "/config/gateway.yaml"]
     volumes:
       - ./:/config:ro
