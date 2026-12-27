@@ -16,7 +16,7 @@ The client sends a bearer JWT with `email`, `groups`, `openapl_purpose`,
 `act` is the current caller). agentgateway verifies it (`jwtAuth`, strict),
 then calls the sidecar on gRPC port 9000 with the verified claims as metadata
 and the request body. The sidecar maps the call onto an action, resource and
-attributes using `bindings.yaml`, and decides with `policies/demo.apl.yaml`.
+attributes using `bindings.yaml`, and decides with `policies/demo.apl`.
 A deny or a `REQUIRE_APPROVAL` comes back to the client as HTTP 403 with an
 `x-openapl-decision` header.
 

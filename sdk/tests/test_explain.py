@@ -22,7 +22,7 @@ def test_explain_delegated_from(ps):
 
 
 def test_explain_cycle_terminates(tmp_path):
-    (tmp_path / "c.apl.yaml").write_text(
+    (tmp_path / "c.apl").write_text(
         "openapl: '0.1'\npolicy: c\nversion: 1.0.0\n"
         "principals:\n"
         "  a:\n    kind: agent\n    identity: {oauth_client_id: a}\n    owner: o@x.com\n"
@@ -76,7 +76,7 @@ def _ps(tmp_path, agents, ents, max_depth=3):
     for i, (to, action) in enumerate(ents):
         lines += [f"  - id: g{i}", f"    grant_to: [{to}]", f"    action: '{action}'", "    resource: 'r/*'"]
     lines += ["delegation:", f"  max_depth: {max_depth}"]
-    (tmp_path / "t.apl.yaml").write_text("\n".join(lines) + "\n")
+    (tmp_path / "t.apl").write_text("\n".join(lines) + "\n")
     return load_policy_dir(str(tmp_path))
 
 

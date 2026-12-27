@@ -44,7 +44,7 @@ def _authorizer(tmp_path: Path, suite_path: Path, suite: dict, case: dict) -> Au
     pdir = tmp_path / "policies"
     pdir.mkdir()
     for i, entry in enumerate(suite["policies"]):
-        target = pdir / f"{i:02d}.apl.yaml"
+        target = pdir / f"{i:02d}.apl"
         if "file" in entry:
             shutil.copy(suite_path.parent / entry["file"], target)
         else:

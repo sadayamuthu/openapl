@@ -16,7 +16,7 @@ pytest -q
 ```python
 from openapl import Authorizer
 
-authz = Authorizer.from_dir("policies/")                        # every *.apl.yaml
+authz = Authorizer.from_dir("policies/")                        # every *.apl
 authz = Authorizer.from_dir("policies/", "directory.json")      # with {"active": [owners]}
 ```
 

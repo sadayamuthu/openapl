@@ -93,7 +93,7 @@ def test_raw_body_used(serve, gate, alice_claims):
 
 
 def test_iat_survives_struct(serve, refund_dir, bindings_file, alice_claims):
-    f = refund_dir / "refund-delegation.apl.yaml"
+    f = refund_dir / "refund-delegation.apl"
     text = f.read_text()
     new, n = re.subn(r"expires: task", "expires: 1h", text, count=1)
     assert n == 1

@@ -27,7 +27,7 @@ control is met.
 ## What a policy looks like
 
 A support agent acts for support staff and delegates refunds to a refund
-agent ([`spec/examples/refund-delegation.apl.yaml`](spec/examples/refund-delegation.apl.yaml)):
+agent ([`spec/examples/refund-delegation.apl`](spec/examples/refund-delegation.apl)):
 
 ```yaml
 openapl: '0.1'
@@ -103,7 +103,7 @@ For the chain `user:alice@acme.com → support-agent → refund-agent`
 
 | | Today, in `openapl` 0.1.0 and `openapl-sidecar` 0.1.0 |
 |---|---|
-| **Validate** | Every `*.apl.yaml` file in a directory is checked against the [JSON Schema](spec/schemas/openapl-v0.1.json) and loaded as one policy set (`openapl validate`) |
+| **Validate** | Every `*.apl` file in a directory is checked against the [JSON Schema](spec/schemas/openapl-v0.1.json) and loaded as one policy set (`openapl validate`) |
 | **Decide** | `Authorizer.decide` evaluates the whole chain: the origin and the caller must both be granted, every edge must carry the action, and any matching deny at any link wins. It does no network or file I/O, never reads the clock and never raises |
 | **Delegate** | The chain comes from nested RFC 8693 `act` claims in a gateway-verified JWT; purpose, task id, approvals and `iat` come only from verified claims, never from tool arguments |
 | **Explain** | `openapl explain` lists what a principal could cause if it were hijacked. It may over-report reach but never under-reports it |
@@ -251,7 +251,7 @@ evidence summary. See the [demo README](demo/agentgateway/README.md) and the
 
 - [Specification](spec/SPEC.md), [JSON Schema](spec/schemas/openapl-v0.1.json)
   and the [spec changelog](spec/CHANGELOG.md)
-- [Example policy](spec/examples/refund-delegation.apl.yaml) and
+- [Example policy](spec/examples/refund-delegation.apl) and
   [conformance suites](spec/conformance/)
 - [Python SDK](sdk/README.md): the library API
 - [Sidecar](sidecar/README.md): configuration, bindings, the ext_authz and

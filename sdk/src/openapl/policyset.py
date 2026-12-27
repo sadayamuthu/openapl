@@ -1,5 +1,5 @@
 # sdk/src/openapl/policyset.py
-"""Load a directory of *.apl.yaml files into a PolicySet."""
+"""Load a directory of *.apl files into a PolicySet."""
 import json
 import re
 from pathlib import Path
@@ -30,7 +30,11 @@ def load_policy_dir(path: str, directory_snapshot: str | None = None) -> PolicyS
     humans: dict = {}
     seen_block: dict[str, str] = {}
 
-    for f in sorted(Path(path).glob("*.apl.yaml")):
+    for old in sorted(Path(path).glob("*.apl.yaml")):
+        stem = old.name.removesuffix(".apl.yaml")
+        raise PolicyLoadError(f"{old.name}: policy files end in .apl; rename to {stem}.apl")
+
+    for f in sorted(Path(path).glob("*.apl")):
         fname = f.name
         try:
             docs = list(yaml.safe_load_all(f.read_text(encoding="utf-8")))

@@ -3,7 +3,7 @@
 openapl_conformance: '0.1'
 suite: directory-snapshot
 policies:
-  - file: ../examples/refund-delegation.apl.yaml
+  - file: ../examples/refund-delegation.apl
 defaults:
   request:
     chain:
