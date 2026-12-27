@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # spec/scripts/validate_examples.py
-"""Validate all .apl.yaml example policies against the OpenAPL JSON Schema.
+"""Validate all .apl example policies against the OpenAPL JSON Schema.
 
 Modelled on opengpl/spec/scripts/validate_examples.py (no code imported).
 """
@@ -18,10 +18,10 @@ EXAMPLES_DIR = REPO_ROOT / "examples"
 
 def main():
     schema = json.loads(SCHEMA_PATH.read_text())
-    examples = sorted(EXAMPLES_DIR.glob("*.apl.yaml"))
+    examples = sorted(EXAMPLES_DIR.glob("*.apl"))
 
     if not examples:
-        print("No .apl.yaml files found in examples/")
+        print("No .apl files found in examples/")
         sys.exit(1)
 
     errors = []

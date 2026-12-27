@@ -13,10 +13,17 @@ def test_cli_validate_ok(refund_dir):
 
 
 def test_cli_validate_error_exit_1(tmp_path):
-    (tmp_path / "bad.apl.yaml").write_text("openapl: '0.1'\n")
+    (tmp_path / "bad.apl").write_text("openapl: '0.1'\n")
     r = CliRunner().invoke(main, ["validate", str(tmp_path)])
     assert r.exit_code == 1
     assert r.output.startswith("✗")
+
+
+def test_cli_validate_rejects_leftover_apl_yaml(tmp_path):
+    (tmp_path / "b.apl.yaml").write_text("openapl: '0.1'\npolicy: b\nversion: 1.0.0\n")
+    r = CliRunner().invoke(main, ["validate", str(tmp_path)])
+    assert r.exit_code == 1
+    assert "rename to b.apl" in r.output
 
 
 ALLOW_ARGS = [
@@ -138,7 +145,7 @@ def test_cli_inventory_table(refund_dir):
 
 
 def test_cli_validate_rejects_malformed_deny_placeholder(refund_dir):
-    p = refund_dir / "refund-delegation.apl.yaml"
+    p = refund_dir / "refund-delegation.apl"
     p.write_text(p.read_text().replace('resource: "order/bulk-*"', 'resource: "order/${args.id}"'))
     r = CliRunner().invoke(main, ["validate", str(refund_dir)])
     assert r.exit_code == 1

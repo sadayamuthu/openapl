@@ -11,6 +11,7 @@ sys.path.insert(0, str(BENCH))
 
 import gen_policies  # noqa: E402
 import latency  # noqa: E402
+from openapl.policyset import load_policy_dir  # noqa: E402
 
 
 def _gen(tmp_path, name="p", **kw):
@@ -53,3 +54,12 @@ def test_deterministic(tmp_path):
     for n in names:
         assert (tmp_path / "a" / n).read_bytes() == (tmp_path / "b" / n).read_bytes()
     assert (tmp_path / "a" / "requests.jsonl").read_bytes() != (tmp_path / "c" / "requests.jsonl").read_bytes()
+
+
+def test_generate_removes_stale_policies(tmp_path):
+    (tmp_path / "old.apl").write_text("stale\n", encoding="utf-8")
+    (tmp_path / "old.apl.yaml").write_text("stale\n", encoding="utf-8")
+    gen_policies.generate(str(tmp_path), principals=100, entitlements=1000, denies=50, seed=7)
+    assert not (tmp_path / "old.apl").exists()
+    assert not (tmp_path / "old.apl.yaml").exists()
+    load_policy_dir(str(tmp_path))

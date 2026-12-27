@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-EXAMPLE = ROOT / "spec" / "examples" / "refund-delegation.apl.yaml"
+EXAMPLE = ROOT / "spec" / "examples" / "refund-delegation.apl"
 BINDINGS = ROOT / "sidecar" / "examples" / "refund-bindings.yaml"
 
 
@@ -13,7 +13,7 @@ BINDINGS = ROOT / "sidecar" / "examples" / "refund-bindings.yaml"
 def refund_dir(tmp_path):
     d = tmp_path / "policies"
     d.mkdir()
-    shutil.copy(EXAMPLE, d / "refund-delegation.apl.yaml")
+    shutil.copy(EXAMPLE, d / "refund-delegation.apl")
     return d
 
 

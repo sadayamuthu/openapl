@@ -8,7 +8,7 @@
 | Date | 2026-11-18 |
 | Status | Draft |
 | Document key | `openapl: '0.1'` |
-| Policy files | `*.apl.yaml` |
+| Policy files | `*.apl` |
 | Schema | [`schemas/openapl-v0.1.json`](./schemas/openapl-v0.1.json) |
 | Reference engine | `openapl` Python SDK 0.1.0 ([`../sdk`](../sdk)) |
 | License | Specification text CC BY 4.0 ([`LICENSE-SPEC`](./LICENSE-SPEC)); code, schemas, scripts, examples and conformance data Apache-2.0 ([`LICENSE-CODE`](./LICENSE-CODE)) |
@@ -106,7 +106,7 @@ policy language.
 ## 4. Document shape and policy sets
 
 The example used throughout this specification is
-[`examples/refund-delegation.apl.yaml`](./examples/refund-delegation.apl.yaml).
+[`examples/refund-delegation.apl`](./examples/refund-delegation.apl).
 Its top level:
 
 ```yaml
@@ -143,9 +143,11 @@ No other top-level keys are allowed.
 
 A **policy set** is a directory. Loading it MUST follow these rules:
 
-1. Only files whose names end in `.apl.yaml` are read. Every other file is
-   ignored. Files are read in ascending name order. A file MAY hold
-   several YAML documents; each document is a policy document.
+1. Only files whose names end in `.apl` are read. A file whose name ends
+   in `.apl.yaml`, the extension used by earlier drafts, is a load error.
+   Every other file is ignored. Files are read in ascending name order. A
+   file MAY hold several YAML documents; each document is a policy
+   document.
 2. Each document MUST be a mapping that validates against the JSON Schema.
 3. Principal ids and entitlement ids are global across the directory.
    Grants and denies share one id space. Defining the same principal id or
@@ -171,7 +173,7 @@ A **policy set** is a directory. Loading it MUST follow these rules:
 12. A load error rejects the whole set. An engine MUST NOT decide
     against a partially loaded set.
 
-An empty set (a directory with no `*.apl.yaml` file, or files defining no
+An empty set (a directory with no `*.apl` file, or files defining no
 principals and no entitlements) loads successfully, and every decision
 against it is `DENY` with the single reason `no policies loaded`.
 
@@ -720,7 +722,7 @@ excerpt is from
 openapl_conformance: '0.1'
 suite: refund-delegation
 policies:
-  - file: ../examples/refund-delegation.apl.yaml
+  - file: ../examples/refund-delegation.apl
 defaults:
   request:
     chain:

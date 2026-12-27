@@ -44,7 +44,7 @@ def test_every_scenario_has_readme():
         readme = Path(s.path) / "README.md"
         assert readme.is_file(), s.id
         assert len(readme.read_text(encoding="utf-8").strip()) > 40, s.id
-        assert list((Path(s.path) / "openapl").glob("*.apl.yaml")), s.id
+        assert list((Path(s.path) / "openapl").glob("*.apl")), s.id
         assert s.threat in THREATS, (s.id, s.threat)
 
 

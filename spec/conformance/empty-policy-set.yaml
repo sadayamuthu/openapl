@@ -1,5 +1,5 @@
 # spec/conformance/empty-policy-set.yaml
-# A directory with no *.apl.yaml files denies everything.
+# A directory with no *.apl files denies everything.
 openapl_conformance: '0.1'
 suite: empty-policy-set
 policies: []

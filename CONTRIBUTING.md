@@ -151,7 +151,7 @@ suite needs no test code. Run them with:
 
 ## Adding or changing an example policy
 
-Example policies are `spec/examples/*.apl.yaml`. Each must validate against
+Example policies are `spec/examples/*.apl`. Each must validate against
 the schema (`python spec/scripts/validate_examples.py`). The
 `refund-delegation` example is quoted in the specification and the README and
 is the policy set of `spec/conformance/refund-delegation.yaml`, so a change to

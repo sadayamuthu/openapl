@@ -62,7 +62,7 @@ def test_log_lone_surrogate_round_trips(tmp_path):
     from openapl.policyset import load_policy_dir
     pdir = tmp_path / "p"
     pdir.mkdir()
-    (pdir / "p.apl.yaml").write_text(
+    (pdir / "p.apl").write_text(
         "openapl: '0.1'\npolicy: p\nversion: 1.0.0\nprincipals:\n  bot:\n    kind: agent\n"
         "    identity: {oauth_client_id: bot}\n    owner: o@x.com\n"
         "    acts_for: [{who: 'user:h', actions: [a.read]}]\n"

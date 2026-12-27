@@ -39,7 +39,7 @@ def _approval(attrs, resource="order/123", exp=2000):
 def _policy_dir(tmp_path, text):
     d = tmp_path / "p"
     d.mkdir()
-    (d / "x.apl.yaml").write_text(text, encoding="utf-8")
+    (d / "x.apl").write_text(text, encoding="utf-8")
     return Authorizer.from_dir(str(d))
 
 
@@ -410,7 +410,7 @@ def test_p1_literal_counterexample_relay_supplies_missing_edge():
     tests/test_properties.py: the decision is bounded by the origin's and caller's
     grades, and relaying an existing edge never raises the decision.
     """
-    src = "p.apl.yaml"
+    src = "p.apl"
     a0 = Principal("a0", "agent", {}, "user:owner",
                    (Edge(("a.read",), who="group:g2"),), (Edge(("a.read",), to="a1"),), src, src)
     a1 = Principal("a1", "agent", {}, "user:owner", (), (), src, src)
@@ -426,7 +426,7 @@ def test_p1_literal_counterexample_relay_supplies_missing_edge():
 
 
 def _depth_ps(*entitlements):
-    src = "p.apl.yaml"
+    src = "p.apl"
     a0 = Principal("a0", "agent", {}, "user:owner", (Edge(("a.read",), who="group:g"),), (), src, src)
     return PolicySet({"a0": a0}, entitlements, 3, True, "groups", "roles", {}, None)
 

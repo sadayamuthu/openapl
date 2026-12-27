@@ -8,7 +8,7 @@ import yaml
 from openapl.schema import validate
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-EXAMPLES = sorted((ROOT / "spec" / "examples").glob("*.apl.yaml"))
+EXAMPLES = sorted((ROOT / "spec" / "examples").glob("*.apl"))
 MINIMAL = {"openapl": "0.1", "policy": "p", "version": "1"}
 
 
