@@ -37,7 +37,7 @@ def build_authorizer(scenario: Scenario, case: Case, workdir: Path) -> Authorize
     # Adapted from sdk/tests/test_conformance.py::_authorizer: copy policies, write the snapshot.
     pdir = workdir / "policies"
     pdir.mkdir(parents=True, exist_ok=True)
-    for f in sorted((Path(scenario.path) / "openapl").glob("*.apl.yaml")):
+    for f in sorted((Path(scenario.path) / "openapl").glob("*.apl")):
         shutil.copy(f, pdir / f.name)
     snapshot = None
     if "directory" in case.request:

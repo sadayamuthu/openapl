@@ -3,7 +3,7 @@
 
 Usage: python bench/gen_policies.py OUT_DIR --principals 100 --entitlements 1000 --seed 1
 
-Writes one policy file per namespace plus base.apl.yaml (humans, delegation) and
+Writes one policy file per namespace plus base.apl (humans, delegation) and
 requests.jsonl, in the conformance request shape (one JSON object per line, plus an
 "intent" label that the SDK ignores).
 
@@ -68,7 +68,7 @@ def generate(out_dir: str, *, principals: int, entitlements: int, denies: int, s
     rng = random.Random(seed)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.apl.yaml"):
+    for old in [*out.glob("*.apl"), *out.glob("*.apl.yaml")]:
         old.unlink()
 
     K = min(20, max(2, principals // 5))
@@ -169,7 +169,7 @@ def generate(out_dir: str, *, principals: int, entitlements: int, denies: int, s
         blocked.append((info, kind))
 
     # Policy files.
-    _write_yaml(out / "base.apl.yaml", {
+    _write_yaml(out / "base.apl", {
         "openapl": "0.1", "policy": "base", "version": "1.0.0",
         "humans": {"source": "idp", "match": {"groups_claim": "groups", "roles_claim": "roles"}},
         "delegation": {"max_depth": 3, "require_human_origin": True},
@@ -189,7 +189,7 @@ def generate(out_dir: str, *, principals: int, entitlements: int, denies: int, s
             doc["entitlements"] = ents[k]
         if deny_ents[k]:
             doc["deny"] = deny_ents[k]
-        _write_yaml(out / f"ns{k:02d}.apl.yaml", doc)
+        _write_yaml(out / f"ns{k:02d}.apl", doc)
 
     # Requests.
     humans = [f"user:h{j}@acme.com" for j in range(max(5, principals // 2))]
