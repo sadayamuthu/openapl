@@ -6,14 +6,14 @@ import pytest
 
 from openapl.policyset import load_policy_dir
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "spec" / "examples" / "refund-delegation.apl.yaml"
+EXAMPLE = Path(__file__).resolve().parents[2] / "spec" / "examples" / "refund-delegation.apl"
 
 
 @pytest.fixture
 def refund_dir(tmp_path):
     d = tmp_path / "policies"
     d.mkdir()
-    shutil.copy(EXAMPLE, d / "refund-delegation.apl.yaml")
+    shutil.copy(EXAMPLE, d / "refund-delegation.apl")
     return d
 
 

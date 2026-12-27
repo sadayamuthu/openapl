@@ -25,13 +25,13 @@ def main() -> None:
 @click.option("--directory", "directory", type=click.Path(), default=None,
               help="JSON snapshot of active humans.")
 def validate(policy_dir: str, directory: str | None) -> None:
-    """Validate every *.apl.yaml file in POLICY_DIR."""
+    """Validate every *.apl file in POLICY_DIR."""
     try:
         ps = load_policy_dir(policy_dir, directory)
     except ValueError as e:  # PolicyLoadError is a ValueError
         click.echo(f"✗ {e}")
         raise SystemExit(1)
-    files = len(list(Path(policy_dir).glob("*.apl.yaml")))
+    files = len(list(Path(policy_dir).glob("*.apl")))
     denies = sum(1 for e in ps.entitlements if e.deny)
     grants = len(ps.entitlements) - denies
     click.echo(f"✓ {len(ps.principals)} principals, {grants} entitlements, {denies} denies from {files} files")

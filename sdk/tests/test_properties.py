@@ -17,7 +17,7 @@ DENY_RESOURCES = GRANT_RESOURCES + ("r/${request.id}",)
 GROUPS = ("g1", "g2")
 AGENT_IDS = tuple(f"a{i}" for i in range(5))
 ORIGIN_ID = "user:h"
-SRC = "p.apl.yaml"
+SRC = "p.apl"
 WHEN_N = "request.n <= 5"
 # Conditions that read the activation, so the grade-independence check in P1(a)
 # can fail. chain.depth is a condition error since R10.

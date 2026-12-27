@@ -31,52 +31,52 @@ def test_loads_refund_example(ps):
 
 
 def test_duplicate_principal_across_files_errors(refund_dir):
-    text = (refund_dir / "refund-delegation.apl.yaml").read_text().replace("policy: payments-access", "policy: other")
-    write(refund_dir, "b.apl.yaml", text)
+    text = (refund_dir / "refund-delegation.apl").read_text().replace("policy: payments-access", "policy: other")
+    write(refund_dir, "b.apl", text)
     with pytest.raises(PolicyLoadError) as ei:
         load_policy_dir(str(refund_dir))
-    assert "b.apl.yaml" in str(ei.value) and "refund-delegation.apl.yaml" in str(ei.value)
+    assert "b.apl" in str(ei.value) and "refund-delegation.apl" in str(ei.value)
 
 
 def test_duplicate_entitlement_id_errors(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT + ENT))
-    write(tmp_path, "b.apl.yaml", doc("b", ENT))
+    write(tmp_path, "a.apl", doc("a", AGENT + ENT))
+    write(tmp_path, "b.apl", doc("b", ENT))
     with pytest.raises(PolicyLoadError) as ei:
         load_policy_dir(str(tmp_path))
-    assert "a.apl.yaml" in str(ei.value) and "b.apl.yaml" in str(ei.value)
+    assert "a.apl" in str(ei.value) and "b.apl" in str(ei.value)
 
 
 def test_delegation_block_twice_errors(tmp_path):
     d = "delegation: {max_depth: 2}\n"
-    write(tmp_path, "a.apl.yaml", doc("a", d))
-    write(tmp_path, "b.apl.yaml", doc("b", d))
+    write(tmp_path, "a.apl", doc("a", d))
+    write(tmp_path, "b.apl", doc("b", d))
     with pytest.raises(PolicyLoadError) as ei:
         load_policy_dir(str(tmp_path))
-    assert "a.apl.yaml" in str(ei.value) and "b.apl.yaml" in str(ei.value)
+    assert "a.apl" in str(ei.value) and "b.apl" in str(ei.value)
 
 
 def test_defaults_when_no_delegation_block(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT))
+    write(tmp_path, "a.apl", doc("a", AGENT))
     ps = load_policy_dir(str(tmp_path))
     assert ps.max_depth == 3 and ps.require_human_origin is True
     assert ps.groups_claim == "groups" and ps.roles_claim == "roles"
 
 
 def test_task_expiry_without_purpose_errors(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT + ENT + "    expires: task\n"))
+    write(tmp_path, "a.apl", doc("a", AGENT + ENT + "    expires: task\n"))
     with pytest.raises(PolicyLoadError, match="purpose"):
         load_policy_dir(str(tmp_path))
 
 
 def test_unknown_delegate_target_errors(tmp_path):
     body = AGENT + "    may_delegate:\n      - to: ghost\n        actions: [x.y]\n"
-    write(tmp_path, "a.apl.yaml", doc("a", body))
+    write(tmp_path, "a.apl", doc("a", body))
     with pytest.raises(PolicyLoadError, match="ghost"):
         load_policy_dir(str(tmp_path))
 
 
 def test_empty_owner_errors(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT.replace("o@x.com", "''")))
+    write(tmp_path, "a.apl", doc("a", AGENT.replace("o@x.com", "''")))
     with pytest.raises(PolicyLoadError, match="has no owner"):
         load_policy_dir(str(tmp_path))
 
@@ -109,13 +109,13 @@ def _rule(key, eid, grant_to, resource="'r/*'", when=None):
     "'doc/${request.}'", "'doc/${request.a b}'", "'doc/${request.${request.x}}'",
 ])
 def test_malformed_placeholder_is_load_error(tmp_path, key, resource):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT + _rule(key, "r1", "[a1]", resource)))
-    with pytest.raises(PolicyLoadError, match=r"a\.apl\.yaml.*'r1'.*placeholder"):
+    write(tmp_path, "a.apl", doc("a", AGENT + _rule(key, "r1", "[a1]", resource)))
+    with pytest.raises(PolicyLoadError, match=r"a\.apl.*'r1'.*placeholder"):
         load_policy_dir(str(tmp_path))
 
 
 def test_valid_placeholders_load(tmp_path):
-    write(tmp_path, "a.apl.yaml",
+    write(tmp_path, "a.apl",
           doc("a", AGENT + _rule("deny", "r1", "[a1]", "'doc/${request.a_b.c-1}/${request.X9}'")))
     assert [e.id for e in load_policy_dir(str(tmp_path)).entitlements] == ["r1"]
 
@@ -123,15 +123,15 @@ def test_valid_placeholders_load(tmp_path):
 @pytest.mark.parametrize("key", ["entitlements", "deny"])
 @pytest.mark.parametrize("selector", ["agent:bot", "bott", "'group:'", "'user:'", "'role:'", "''", "'group:x '", "' group:x'"])
 def test_unknown_selector_is_load_error(tmp_path, key, selector):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT + _rule(key, "r1", f"[a1, {selector}]")))
-    with pytest.raises(PolicyLoadError, match=r"a\.apl\.yaml.*'r1'.*selector"):
+    write(tmp_path, "a.apl", doc("a", AGENT + _rule(key, "r1", f"[a1, {selector}]")))
+    with pytest.raises(PolicyLoadError, match=r"a\.apl.*'r1'.*selector"):
         load_policy_dir(str(tmp_path))
 
 
 def test_valid_selectors_load(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT))
+    write(tmp_path, "a.apl", doc("a", AGENT))
     # a principal defined in a later file is still a defined principal id
-    write(tmp_path, "b.apl.yaml", doc("b", _rule(
+    write(tmp_path, "b.apl", doc("b", _rule(
         "deny", "r1", "['*', 'user:u@x.com', 'group:g', 'role:r', a1]")))
     assert [e.id for e in load_policy_dir(str(tmp_path)).entitlements] == ["r1"]
 
@@ -139,20 +139,37 @@ def test_valid_selectors_load(tmp_path):
 @pytest.mark.parametrize("key", ["entitlements", "deny"])
 @pytest.mark.parametrize("expr", ["request.x ==", "(", "request.x ++ 1"])
 def test_uncompilable_when_is_load_error(tmp_path, key, expr):
-    write(tmp_path, "a.apl.yaml", doc("a", AGENT + _rule(key, "r1", "[a1]", when=f"[{expr!r}]")))
-    with pytest.raises(PolicyLoadError, match=r"a\.apl\.yaml.*'r1'.*does not compile"):
+    write(tmp_path, "a.apl", doc("a", AGENT + _rule(key, "r1", "[a1]", when=f"[{expr!r}]")))
+    with pytest.raises(PolicyLoadError, match=r"a\.apl.*'r1'.*does not compile"):
         load_policy_dir(str(tmp_path))
 
 
 def test_compilable_when_loads(tmp_path):
-    write(tmp_path, "a.apl.yaml",
+    write(tmp_path, "a.apl",
           doc("a", AGENT + _rule("deny", "r1", "[a1]", when="[\"request.x == 'y'\"]")))
     assert load_policy_dir(str(tmp_path)).entitlements[0].when == ("request.x == 'y'",)
 
 
 def test_duplicate_policy_version_keeps_compliance(tmp_path):
-    write(tmp_path, "a.apl.yaml", doc("p", "compliance: [SOC2]\n" + AGENT))
-    write(tmp_path, "b.apl.yaml", doc("p", ENT))
+    write(tmp_path, "a.apl", doc("p", "compliance: [SOC2]\n" + AGENT))
+    write(tmp_path, "b.apl", doc("p", ENT))
     assert load_policy_dir(str(tmp_path)).frameworks["p@1.0.0"] == ("SOC2",)
-    write(tmp_path, "c.apl.yaml", doc("p", "compliance: [NIST-800-53, SOC2]\n"))
+    write(tmp_path, "c.apl", doc("p", "compliance: [NIST-800-53, SOC2]\n"))
     assert load_policy_dir(str(tmp_path)).frameworks["p@1.0.0"] == ("SOC2", "NIST-800-53")
+
+
+@pytest.mark.parametrize("with_new", [True, False])
+def test_leftover_apl_yaml_is_a_load_error(tmp_path, with_new):
+    if with_new:
+        write(tmp_path, "a.apl", doc("a", AGENT + ENT))
+    write(tmp_path, "b.apl.yaml", doc("b"))
+    with pytest.raises(PolicyLoadError) as ei:
+        load_policy_dir(str(tmp_path))
+    assert str(ei.value) == "b.apl.yaml: policy files end in .apl; rename to b.apl"
+
+
+def test_other_files_are_ignored(tmp_path):
+    write(tmp_path, "a.apl", doc("a", AGENT + ENT))
+    write(tmp_path, "notes.yaml", "not: a policy\n")
+    write(tmp_path, "README.md", "# notes\n")
+    assert set(load_policy_dir(str(tmp_path)).principals) == {"a1"}

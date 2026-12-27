@@ -14,7 +14,7 @@ OpenAPL uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   approval claims; delegation-chain semantics with per-link grades and
   properties P1–P5; decision records and the control table.
 - JSON Schema `schemas/openapl-v0.1.json` and the example
-  `examples/refund-delegation.apl.yaml`.
+  `examples/refund-delegation.apl`.
 - Conformance suites `conformance/*.yaml` and their file format.
 - Rules settled during review of the reference engine: human links are
   `user:<id>` and malformed links are denied; deny resources treat
@@ -27,3 +27,7 @@ OpenAPL uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   engine may word its reasons differently and still conform.
 - Sidecar 0.1 (`sidecar/`, AuthZEN and Envoy ext_authz adapter) added; the
   specification itself is unchanged.
+
+### Changed
+- Policy files end in `.apl` (was `.apl.yaml`). Their contents are still
+  YAML. A leftover `.apl.yaml` file is a load error.
